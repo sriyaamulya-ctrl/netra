@@ -1,0 +1,209 @@
+<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netra | Rover Control</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #e4eff8;
+    color: #1c2462;
+    padding: 12px;
+  }
+
+  header { text-align: center;
+     margin: 4px 0 40px;
+     }
+
+  header h1 {
+    font-family: "Arial Black", Arial, Helvetica, sans-serif;
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #a00d0d;
+    line-height: 1.2;
+  }
+
+  header p {
+    font-size: 24px;
+    color: #5fa832;
+    margin-top: 6px;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .card {
+    background: #dcd6d5;
+    border: 1px solid #8a0f0f;
+    border-radius: 14px;
+    padding: 25px;
+    min-height: 346px;
+  }
+
+  .icon {
+    width: 63px;
+    height: 63px;
+    background: #b06a6a;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+  }
+
+  .card h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #4a0a0a;
+    margin: 24px 0 52px;
+  }
+
+  .info {
+    font-size: 20px;
+    color: #1c2462;
+    margin-bottom: 18px;
+  }
+
+  .info b { color: #a00d0d; }
+
+  .progress {
+    height: 16px;
+    background: #98a5e3;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .progress div {
+    height: 100%;
+    width: 0%;
+    background: #1c2462;
+    border-radius: 8px;
+    transition: width .4s ease;
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #1c2462;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 17px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s, transform .05s;
+  }
+
+  button:hover { background: #2a3590; }
+  button:active { transform: scale(.98); }
+  button:disabled { opacity: .6; cursor: not-allowed; }
+
+  @media (max-width: 900px) {
+    .container { grid-template-columns: 1fr; }
+    .card { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>NETRA</h1>
+  <p>Campus Rover Control</p>
+</header>
+
+<div class="container">
+
+  <!-- Rover Deployment -->
+  <div class="card">
+    <div class="icon">🚀</div>
+    <h2>Rover Deployment</h2>
+    <p class="info">Status: <b id="deployStatus">Standby</b></p>
+    <button id="deployBtn">Deploy Rover</button>
+  </div>
+
+  <!-- Battery Status -->
+  <div class="card">
+    <div class="icon">🔋</div>
+    <h2>Battery Status</h2>
+    <p class="info">Battery: <b id="batteryText">0%</b></p>
+    <div class="progress"><div id="batteryBar"></div></div>
+    <button id="runBtn">Run Operation</button>
+  </div>
+
+  <!-- Campus Scanner -->
+  <div class="card">
+    <div class="icon">📡</div>
+    <h2>Campus Scanner</h2>
+    <p class="info">Status: <span id="scanStatus">Ready</span></p>
+    <button id="scanBtn">Scan Campus</button>
+  </div>
+
+</div>
+
+<script>
+  const deployStatus = document.getElementById("deployStatus");
+  const deployBtn    = document.getElementById("deployBtn");
+  const batteryText  = document.getElementById("batteryText");
+  const batteryBar   = document.getElementById("batteryBar");
+  const runBtn       = document.getElementById("runBtn");
+  const scanStatus   = document.getElementById("scanStatus");
+  const scanBtn      = document.getElementById("scanBtn");
+
+  let deployed = false;
+  let battery  = 0;
+  let timer    = null;
+
+  function setBattery(v) {
+    battery = Math.max(0, Math.min(100, v));
+    batteryText.textContent = battery + "%";
+    batteryBar.style.width = battery + "%";
+  }
+
+  /* Rover Deployment */
+  deployBtn.addEventListener("click", () => {
+    deployed = !deployed;
+    deployStatus.textContent = deployed ? "Deployed" : "Standby";
+    deployBtn.textContent = deployed ? "Recall Rover" : "Deploy Rover";
+    if (deployed && battery === 0) setBattery(100);
+  });
+
+  /* Battery / Run Operation: drains battery while running */
+  runBtn.addEventListener("click", () => {
+    if (!deployed) { alert("Deploy the rover first."); return; }
+    if (battery === 0) { alert("Battery is empty."); return; }
+    runBtn.disabled = true;
+    runBtn.textContent = "Running...";
+    timer = setInterval(() => {
+      setBattery(battery - 5);
+      if (battery <= 0) {
+        clearInterval(timer);
+        runBtn.disabled = false;
+        runBtn.textContent = "Run Operation";
+      }
+    }, 300);
+  });
+
+  /* Campus Scanner */
+  scanBtn.addEventListener("click", () => {
+    scanBtn.disabled = true;
+    scanStatus.textContent = "Scanning...";
+    setTimeout(() => {
+      scanStatus.textContent = "Scan Complete";
+      scanBtn.disabled = false;
+      setTimeout(() => scanStatus.textContent = "Ready", 2000);
+    }, 2000);
+  });
+</script>
+
+</body>
+</html>

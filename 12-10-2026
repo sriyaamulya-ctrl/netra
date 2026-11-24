@@ -1,0 +1,43 @@
+html>
+    <head>
+        <title>
+            <h1>NETRA ROBOTS PROFILE PAGE</h1>
+        </title>
+    </head>
+    <style>
+        h1{
+            text-align: center;
+            color: #b42b2b;
+            background-color: #2536e7;
+        }
+        p{
+            text-align:left;
+            color: rgb(red green blue / alpha);
+            
+        }
+        div{
+            text-align: left;
+            color: #afaa0d;
+            background-color:rgb(5, 154, 67, 0.5);
+            strong{
+                color: #5b2bb4;
+            }
+            list-style-type: style type none;
+            color: #603333;
+        }
+            
+    </style>
+    <body>
+         <h1>welcome to netra</h1>  
+    <div>
+        <p>profile information of robots</p>
+        <h3>Robot Details</h3>
+        <ul>
+            <li>name : <strong>N101</strong></li>
+            <li>status : <strong>active</strong></li>
+            <li>live feedback : <strong>enabled</strong></li>
+            <li> charging : <strong>80%</strong></li>
+    </body>     
+        </ul>
+    </div> 
+</html>
