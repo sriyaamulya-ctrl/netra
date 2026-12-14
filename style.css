@@ -95,6 +95,494 @@ button {
 button:hover {
     background: #1765c3;
 }
+/* =========================================================
+   Campus Rover Fleet Dashboard – style.css
+   (Styles for everything below the header)
+   ========================================================= */
+
+:root {
+  --bg: #070f1d;
+  --card: #14233b;
+  --card-2: #0f1b2f;
+  --border: #23385a;
+  --text: #e8eef8;
+  --muted: #9cb0ca;
+  --accent: #4c9dff;
+  --accent-strong: #3b82f6;
+  --selected: #1f3c63;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+.dashboard {
+  max-width: 1776px;
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+  color: var(--text);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+.dashboard *,
+.dashboard *::before,
+.dashboard *::after {
+  box-sizing: border-box;
+}
+
+/* reset margins without raising specificity */
+.dashboard :where(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.dashboard [hidden] {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 6px;
+}
+
+/* ---------- 1. Summary cards ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 28px 26px;
+  transition: border-color 0.3s;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 14px 0 8px;
+}
+
+.stat-sub {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.stat-card.has-alert {
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+.stat-card.has-alert .stat-value {
+  color: var(--red);
+}
+
+/* ---------- 2. Fleet Overview heading ---------- */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 44px 0 26px;
+}
+
+.section-head h1 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.section-head p {
+  font-size: 20px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #0e3a30;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+  70%  { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+/* ---------- Panels (shared) ---------- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 30px;
+}
+
+.panel h2 {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+/* ---------- 3. Fleet table ---------- */
+.search-box {
+  width: 228px;
+  padding: 12px 14px;
+  background: #0b1526;
+  border: 1px solid #2b4166;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-box::placeholder {
+  color: #9aabc2;
+}
+
+.search-box:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(76, 157, 255, 0.2);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.fleet-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.fleet-table th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--muted);
+  padding: 14px 15px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fleet-table td {
+  padding: 17px 15px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fleet-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.fleet-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.fleet-table tbody tr:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* selected row: blue fill + thin blue outline */
+.fleet-table tr.selected td {
+  background: var(--selected);
+  box-shadow: inset 0 1px 0 var(--accent-strong), inset 0 -1px 0 var(--accent-strong);
+}
+
+.fleet-table tr.selected td:first-child {
+  box-shadow: inset 1px 0 0 var(--accent-strong), inset 0 1px 0 var(--accent-strong),
+              inset 0 -1px 0 var(--accent-strong);
+}
+
+.fleet-table tr.selected td:last-child {
+  box-shadow: inset -1px 0 0 var(--accent-strong), inset 0 1px 0 var(--accent-strong),
+              inset 0 -1px 0 var(--accent-strong);
+}
+
+.status { font-weight: 600; }
+.status.online { color: var(--green); }
+.status.charging { color: var(--amber); }
+.status.offline { color: var(--red); }
+
+.fleet-table td.warn {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.hint {
+  margin-top: 22px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- 4. Rover details ---------- */
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge.online   { background: rgba(52, 211, 153, 0.12);  color: var(--green); }
+.status-badge.charging { background: rgba(251, 191, 36, 0.12);  color: var(--amber); }
+.status-badge.offline  { background: rgba(248, 113, 113, 0.12); color: var(--red); }
+
+.readings {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.reading {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.reading-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.reading-value {
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.reading-value.warn {
+  color: var(--red);
+}
+
+.battery-bar {
+  height: 6px;
+  margin-top: 10px;
+  background: #22324d;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.battery-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  border-radius: 99px;
+  transition: width 0.4s;
+}
+
+.battery-bar span.mid { background: var(--amber); }
+.battery-bar span.low { background: var(--red); }
+
+.alert-line {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--green);
+}
+
+.alert-line.has-alert {
+  color: var(--red);
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0 12px;
+}
+
+.chart-head h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chart-caption {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.metric-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.metric-tab {
+  padding: 7px 14px;
+  background: none;
+  border: 0;
+  border-radius: 7px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.metric-tab:hover { color: var(--text); }
+
+.metric-tab.active {
+  background: var(--selected);
+  color: var(--text);
+}
+
+.metric-tab:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.chart-box {
+  position: relative;
+  padding: 12px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+#telemetryChart {
+  display: block;
+  width: 100%;
+  height: 260px;
+  cursor: crosshair;
+}
+
+.chart-tooltip {
+  position: absolute;
+  padding: 8px 10px;
+  background: #0a1424;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chart-tooltip strong {
+  display: block;
+  font-size: 15px;
+}
+
+.chart-tooltip span {
+  color: var(--muted);
+}
+
+/* ---------- 5. Rover Media ---------- */
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 26px;
+}
+
+.media-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background: #0c1627;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.media-box img,
+.media-box video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #0c1627;
+}
+
+.media-box img   { object-fit: cover; }
+.media-box video { object-fit: contain; }
+
+/* shown when the image/video file is not found */
+.media-box.missing img,
+.media-box.missing video {
+  display: none;
+}
+
+.media-box.missing::after {
+  content: attr(data-msg);
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .readings   { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .dashboard { padding: 20px 14px 40px; }
+  .stats-grid,
+  .media-grid { grid-template-columns: 1fr; }
+  .readings   { grid-template-columns: repeat(2, 1fr); }
+  .section-head,
+  .panel-head { flex-direction: column; }
+  .search-box { width: 100%; }
+  .section-head h1 { font-size: 26px; }
+  .section-head p  { font-size: 16px; }
+  .panel { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+}
 
 
 

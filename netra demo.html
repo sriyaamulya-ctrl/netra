@@ -1,9 +1,12 @@
 
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NETRA</title>
 <style>
+/* ================= HEADER STYLES (yours) ================= */
 body {
   margin: 0;
   background: #0f0a1a;
@@ -102,11 +105,593 @@ button {
 button:hover {
   background: #fb8c3a;
 }
+
+/* ================= DASHBOARD STYLES ================= */
+/* =========================================================
+   Campus Rover Fleet Dashboard – style.css
+   (Styles for everything below the header)
+   ========================================================= */
+
+:root {
+  --bg: #070f1d;
+  --card: #14233b;
+  --card-2: #0f1b2f;
+  --border: #23385a;
+  --text: #e8eef8;
+  --muted: #9cb0ca;
+  --accent: #4c9dff;
+  --accent-strong: #3b82f6;
+  --selected: #1f3c63;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+.dashboard {
+  max-width: 1776px;
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+  color: var(--text);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+.dashboard *,
+.dashboard *::before,
+.dashboard *::after {
+  box-sizing: border-box;
+}
+
+/* reset margins without raising specificity */
+.dashboard :where(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.dashboard [hidden] {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 6px;
+}
+
+/* ---------- 1. Summary cards ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 28px 26px;
+  transition: border-color 0.3s;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 14px 0 8px;
+}
+
+.stat-sub {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.stat-card.has-alert {
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+.stat-card.has-alert .stat-value {
+  color: var(--red);
+}
+
+/* ---------- 2. Fleet Overview heading ---------- */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 44px 0 26px;
+}
+
+.section-head h1 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.section-head p {
+  font-size: 20px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #0e3a30;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+  70%  { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+/* ---------- Panels (shared) ---------- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 30px;
+}
+
+.panel h2 {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+/* ---------- 3. Fleet table ---------- */
+.search-box {
+  width: 228px;
+  padding: 12px 14px;
+  background: #0b1526;
+  border: 1px solid #2b4166;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-box::placeholder {
+  color: #9aabc2;
+}
+
+.search-box:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(76, 157, 255, 0.2);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.fleet-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.fleet-table th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--muted);
+  padding: 14px 15px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fleet-table td {
+  padding: 17px 15px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fleet-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.fleet-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.fleet-table tbody tr:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* selected row: blue fill + thin blue outline */
+.fleet-table tr.selected td {
+  background: var(--selected);
+  box-shadow: inset 0 1px 0 var(--accent-strong), inset 0 -1px 0 var(--accent-strong);
+}
+
+.fleet-table tr.selected td:first-child {
+  box-shadow: inset 1px 0 0 var(--accent-strong), inset 0 1px 0 var(--accent-strong),
+              inset 0 -1px 0 var(--accent-strong);
+}
+
+.fleet-table tr.selected td:last-child {
+  box-shadow: inset -1px 0 0 var(--accent-strong), inset 0 1px 0 var(--accent-strong),
+              inset 0 -1px 0 var(--accent-strong);
+}
+
+.rover-status { font-weight: 600; }
+.rover-status.online { color: var(--green); }
+.rover-status.charging { color: var(--amber); }
+.rover-status.offline { color: var(--red); }
+
+.fleet-table td.warn {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.hint {
+  margin-top: 22px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- 4. Rover details ---------- */
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge.online   { background: rgba(52, 211, 153, 0.12);  color: var(--green); }
+.status-badge.charging { background: rgba(251, 191, 36, 0.12);  color: var(--amber); }
+.status-badge.offline  { background: rgba(248, 113, 113, 0.12); color: var(--red); }
+
+.readings {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.reading {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.reading-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.reading-value {
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.reading-value.warn {
+  color: var(--red);
+}
+
+.battery-bar {
+  height: 6px;
+  margin-top: 10px;
+  background: #22324d;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.battery-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  border-radius: 99px;
+  transition: width 0.4s;
+}
+
+.battery-bar span.mid { background: var(--amber); }
+.battery-bar span.low { background: var(--red); }
+
+.alert-line {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--green);
+}
+
+.alert-line.has-alert {
+  color: var(--red);
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0 12px;
+}
+
+.chart-head h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chart-caption {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.metric-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.metric-tab {
+  padding: 7px 14px;
+  background: none;
+  border: 0;
+  border-radius: 7px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.metric-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+
+.metric-tab.active {
+  background: var(--selected);
+  color: var(--text);
+}
+
+.metric-tab:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.chart-box {
+  position: relative;
+  padding: 12px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+#telemetryChart {
+  display: block;
+  width: 100%;
+  height: 260px;
+  cursor: crosshair;
+}
+
+.chart-tooltip {
+  position: absolute;
+  padding: 8px 10px;
+  background: #0a1424;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chart-tooltip strong {
+  display: block;
+  font-size: 15px;
+}
+
+.chart-tooltip span {
+  color: var(--muted);
+}
+
+/* ---------- 5. Rover Media ---------- */
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 26px;
+}
+
+.media-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background: #0f1a2e;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.media-box canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#modelCanvas { cursor: grab; }
+#modelCanvas:active { cursor: grabbing; }
+
+.media-tip {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(8, 14, 26, 0.7);
+  color: var(--muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* --- video-style player --- */
+.video-box .big-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(10, 14, 22, 0.75);
+}
+
+.video-box .big-play:hover { background: rgba(10, 14, 22, 0.9); }
+
+.video-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 50px;
+  padding: 0 16px;
+  background: rgba(8, 12, 20, 0.88);
+}
+
+.video-box .vc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border-radius: 6px;
+}
+
+.video-box .vc-btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+.video-box button:focus-visible { outline: 2px solid var(--accent); }
+
+.seek {
+  flex: 1;
+  height: 4px;
+  margin: 0;
+  --p: 0%;
+  background: linear-gradient(to right, #ffffff var(--p), rgba(255, 255, 255, 0.25) var(--p));
+  border-radius: 2px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.vc-time {
+  color: #ffffff;
+  font-size: 15px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.vc-time span { color: var(--muted); }
+
+/* shown if the 3D view can't load (e.g. no internet) */
+.media-box.missing > * { display: none; }
+
+.media-box.missing::after {
+  content: attr(data-msg);
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .readings   { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .dashboard { padding: 20px 14px 40px; }
+  .stats-grid,
+  .media-grid { grid-template-columns: 1fr; }
+  .readings   { grid-template-columns: repeat(2, 1fr); }
+  .section-head,
+  .panel-head { flex-direction: column; }
+  .search-box { width: 100%; }
+  .section-head h1 { font-size: 26px; }
+  .section-head p  { font-size: 16px; }
+  .panel { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+}
 </style>
 </head>
 
 <body>
 
+<!-- ================= HEADER (yours) ================= -->
 <div class="header">
   <div class="logo-box">
     <div class="logo">N</div>
@@ -130,14 +715,819 @@ button:hover {
   </div>
 </div>
 
+<!-- ================= DASHBOARD ================= -->
+<main class="dashboard">
+
+  <!-- ===== 1. Summary cards ===== -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p class="stat-label">Rovers Online</p>
+      <p class="stat-value" id="statOnline">6 / 6</p>
+      <p class="stat-sub">Active rover units</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Average Battery</p>
+      <p class="stat-value" id="statBattery">76%</p>
+      <p class="stat-sub">Fleet battery level</p>
+    </div>
+    <div class="stat-card" id="alertCard">
+      <p class="stat-label">Open Alerts</p>
+      <p class="stat-value" id="statAlerts">0</p>
+      <p class="stat-sub">Requires attention</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Distance Today</p>
+      <p class="stat-value" id="statDistance">13.6 km</p>
+      <p class="stat-sub">Total simulated distance</p>
+    </div>
+  </section>
+
+  <!-- ===== 2. Fleet Overview heading ===== -->
+  <div class="section-head">
+    <div>
+      <h1>Fleet Overview</h1>
+      <p>Monitor all campus rover activities.</p>
+    </div>
+    <span class="live-pill"><span class="live-dot"></span>LIVE MONITORING</span>
+  </div>
+
+  <!-- ===== 3. Fleet Management table ===== -->
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Fleet Management</h2>
+        <p class="muted">Campus rover information</p>
+      </div>
+      <input type="search" id="searchBox" class="search-box"
+             placeholder="Search rover or zone..." aria-label="Search rover or zone">
+    </div>
+
+    <div class="table-wrap">
+      <table class="fleet-table">
+        <thead>
+          <tr>
+            <th>Rover ID</th>
+            <th>Zone</th>
+            <th>Status</th>
+            <th>Battery</th>
+            <th>Temperature</th>
+            <th>Sonar Distance</th>
+            <th>Speed</th>
+          </tr>
+        </thead>
+        <!-- rows are added by script.js -->
+        <tbody id="fleetBody"></tbody>
+      </table>
+    </div>
+
+    <p class="hint" id="noResults" hidden>No rover or zone matches your search.</p>
+    <p class="hint" id="tableHint">Select a rover row to view its sensor readings and telemetry history.</p>
+  </section>
+
+  <!-- ===== 4. Selected rover: sensor readings + telemetry history ===== -->
+  <section class="panel" id="detailPanel">
+    <div class="panel-head">
+      <div>
+        <h2 id="detailTitle">R-01 · Library</h2>
+        <p class="muted">Sensor readings and telemetry history (simulated data)</p>
+      </div>
+      <span class="status-badge online" id="detailStatus">Online</span>
+    </div>
+
+    <div class="readings">
+      <div class="reading">
+        <p class="reading-label">Battery</p>
+        <p class="reading-value" id="rdBattery">--</p>
+        <div class="battery-bar"><span id="rdBatteryBar"></span></div>
+      </div>
+      <div class="reading">
+        <p class="reading-label">Temperature</p>
+        <p class="reading-value" id="rdTemp">--</p>
+      </div>
+      <div class="reading">
+        <p class="reading-label">Sonar Distance</p>
+        <p class="reading-value" id="rdSonar">--</p>
+      </div>
+      <div class="reading">
+        <p class="reading-label">Speed</p>
+        <p class="reading-value" id="rdSpeed">--</p>
+      </div>
+      <div class="reading">
+        <p class="reading-label">Last Update</p>
+        <p class="reading-value" id="rdUpdated">--</p>
+      </div>
+    </div>
+
+    <p class="alert-line" id="detailAlerts">No active alerts</p>
+
+    <div class="chart-head">
+      <div>
+        <h3>Telemetry History</h3>
+        <p class="chart-caption" id="chartCaption"></p>
+      </div>
+      <div class="metric-tabs" role="group" aria-label="Choose telemetry metric">
+        <button class="metric-tab active" data-metric="battery" aria-pressed="true">Battery</button>
+        <button class="metric-tab" data-metric="temp" aria-pressed="false">Temperature</button>
+        <button class="metric-tab" data-metric="sonar" aria-pressed="false">Sonar</button>
+        <button class="metric-tab" data-metric="speed" aria-pressed="false">Speed</button>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <canvas id="telemetryChart" role="img" aria-label="Telemetry history chart"></canvas>
+      <div class="chart-tooltip" id="chartTooltip" hidden></div>
+    </div>
+  </section>
+
+  <!-- ===== 5. Rover Media ===== -->
+  <section class="panel">
+    <h2>Rover Media</h2>
+    <p class="muted">Model image and demonstration video</p>
+
+    <div class="media-grid">
+      <!-- Left: 3D rover model (drag to rotate) -->
+      <div class="media-box" id="modelBox" data-msg="3D view needs an internet connection to load.">
+        <canvas id="modelCanvas" role="img" aria-label="3D model of the campus rover"></canvas>
+        <span class="media-tip">Drag to rotate</span>
+      </div>
+
+      <!-- Right: 7-second demo animation with video controls -->
+      <div class="media-box video-box" id="videoBox" data-msg="Demo needs an internet connection to load.">
+        <canvas id="videoCanvas" role="img" aria-label="Demo animation of the rover driving a figure-eight"></canvas>
+
+        <button class="big-play" id="bigPlay" aria-label="Play demo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+
+        <div class="video-controls">
+          <button class="vc-btn" id="playBtn" aria-label="Play"></button>
+          <input type="range" class="seek" id="seek" min="0" max="7" step="0.01" value="0" aria-label="Seek">
+          <span class="vc-time" id="vTime">0:00 <span>/ 0:07</span></span>
+          <button class="vc-btn" id="fsBtn" aria-label="Fullscreen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
 <script>
+/* ================= HEADER CLOCK (yours) ================= */
 function showTime() {
   var now = new Date();
   document.getElementById("time").innerHTML = now.toLocaleTimeString().toLowerCase();
 }
 showTime();
 setInterval(showTime, 1000);
+
+/* =========================================================
+   Campus Rover Fleet Dashboard – script.js
+   Simulates live telemetry for 6 rovers (refreshes every 3 s)
+   ========================================================= */
+
+// ---------- 1. Starting rover data ----------
+const rovers = [
+  { id: "R-01", zone: "Library",      status: "Online", battery: 92, temp: 32.0, sonar: 120, speed: 1.2 },
+  { id: "R-02", zone: "Admin Block",  status: "Online", battery: 78, temp: 35.0, sonar: 95,  speed: 0.9 },
+  { id: "R-03", zone: "R&D Block",    status: "Online", battery: 65, temp: 38.0, sonar: 140, speed: 1.5 },
+  { id: "R-04", zone: "Hostel Gate",  status: "Online", battery: 84, temp: 33.0, sonar: 110, speed: 1.1 },
+  { id: "R-05", zone: "Food Court",   status: "Online", battery: 48, temp: 41.0, sonar: 75,  speed: 0.7 },
+  { id: "R-06", zone: "Sports Arena", status: "Online", battery: 89, temp: 31.0, sonar: 160, speed: 1.3 },
+];
+
+// ---------- 2. Settings ----------
+const UPDATE_MS = 3000;        // refresh interval
+const HISTORY_POINTS = 20;     // readings kept for the chart
+const LIMITS = { lowBattery: 20, highTemp: 45, obstacleCm: 30 };
+
+const METRICS = {
+  battery: { label: "Battery",        unit: "%",   digits: 0 },
+  temp:    { label: "Temperature",    unit: "°C",  digits: 1 },
+  sonar:   { label: "Sonar Distance", unit: "cm",  digits: 0 },
+  speed:   { label: "Speed",          unit: "m/s", digits: 1 },
+};
+
+const CHART_COLORS = {
+  line: "#4c9dff",
+  fillTop: "rgba(76, 157, 255, 0.28)",
+  fillBottom: "rgba(76, 157, 255, 0)",
+  grid: "rgba(156, 176, 202, 0.14)",
+  label: "#9cb0ca",
+  crosshair: "rgba(232, 238, 248, 0.35)",
+  surface: "#0f1b2f",
+};
+
+let selectedId = rovers[0].id;
+let chartMetric = "battery";
+let distanceKm = 13.6;
+let hoverIndex = null;
+let chartGeom = null;
+const rows = {}; // rover id -> <tr>
+
+// ---------- 3. Helpers ----------
+const $ = (id) => document.getElementById(id);
+const rand = (min, max) => Math.random() * (max - min) + min;
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+const clock = (d) => d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const selectedRover = () => rovers.find((r) => r.id === selectedId);
+
+function fmt(value, key) {
+  const m = METRICS[key];
+  const space = m.unit === "%" || m.unit === "°C" ? "" : " ";
+  return value.toFixed(m.digits) + space + m.unit;
+}
+
+const isLowBattery = (r) => r.status === "Online" && r.battery < LIMITS.lowBattery;
+
+function alertsFor(r) {
+  const list = [];
+  if (r.status === "Offline") list.push("Rover offline");
+  if (isLowBattery(r)) list.push("Low battery");
+  if (r.temp > LIMITS.highTemp) list.push("High temperature");
+  if (r.sonar < LIMITS.obstacleCm) list.push("Obstacle very close");
+  return list;
+}
+
+// ---------- 4. Simulation ----------
+function seedHistory() {
+  const now = Date.now();
+  rovers.forEach((r) => {
+    r.base = { temp: r.temp, sonar: r.sonar, speed: r.speed };
+    r.history = [];
+    for (let i = HISTORY_POINTS - 1; i > 0; i--) {
+      r.history.push({
+        time: new Date(now - i * UPDATE_MS),
+        battery: clamp(r.battery + i * 0.15, 0, 100),
+        temp: r.temp + rand(-0.6, 0.6),
+        sonar: clamp(r.sonar + rand(-15, 15), 15, 250),
+        speed: clamp(r.speed + rand(-0.12, 0.12), 0.3, 2),
+      });
+    }
+    r.history.push({ time: new Date(now), battery: r.battery, temp: r.temp, sonar: r.sonar, speed: r.speed });
+  });
+}
+
+function simulate(r) {
+  if (r.status === "Charging") {
+    r.battery = clamp(r.battery + rand(1.5, 3), 0, 100);
+    r.speed = 0;
+    if (r.battery >= 95) r.status = "Online";
+  } else {
+    r.battery = clamp(r.battery - rand(0.05, 0.3), 0, 100);
+    r.speed = clamp(r.speed + rand(-0.1, 0.1) + (r.base.speed - r.speed) * 0.2, 0.3, 2);
+    if (r.battery <= 10) {           // goes back to dock
+      r.status = "Charging";
+      r.speed = 0;
+    }
+  }
+  // small random changes that drift back toward the rover's normal value
+  r.temp = clamp(r.temp + rand(-0.4, 0.4) + (r.base.temp - r.temp) * 0.1, 20, 60);
+  r.sonar = clamp(r.sonar + rand(-14, 14) + (r.base.sonar - r.sonar) * 0.1, 15, 250);
+
+  r.history.push({ time: new Date(), battery: r.battery, temp: r.temp, sonar: r.sonar, speed: r.speed });
+  if (r.history.length > HISTORY_POINTS) r.history.shift();
+}
+
+// ---------- 5. Summary cards ----------
+function renderStats() {
+  const online = rovers.filter((r) => r.status === "Online").length;
+  const avgBattery = rovers.reduce((sum, r) => sum + r.battery, 0) / rovers.length;
+  const alerts = rovers.reduce((sum, r) => sum + alertsFor(r).length, 0);
+
+  $("statOnline").textContent = `${online} / ${rovers.length}`;
+  $("statBattery").textContent = Math.round(avgBattery) + "%";
+  $("statAlerts").textContent = alerts;
+  $("alertCard").classList.toggle("has-alert", alerts > 0);
+  $("statDistance").textContent = distanceKm.toFixed(1) + " km";
+}
+
+// ---------- 6. Fleet table ----------
+function buildTable() {
+  const body = $("fleetBody");
+  rovers.forEach((r) => {
+    const tr = document.createElement("tr");
+    tr.dataset.id = r.id;
+    tr.tabIndex = 0;
+    ["id", "zone", "status", "battery", "temp", "sonar", "speed"].forEach((key) => {
+      const td = document.createElement("td");
+      td.dataset.key = key;
+      if (key === "id" || key === "zone") td.textContent = r[key];
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+    rows[r.id] = tr;
+  });
+}
+
+function updateTable() {
+  rovers.forEach((r) => {
+    const tr = rows[r.id];
+    const cell = (key) => tr.querySelector(`[data-key="${key}"]`);
+
+    cell("status").textContent = r.status;
+    cell("status").className = "rover-status " + r.status.toLowerCase();
+    ["battery", "temp", "sonar", "speed"].forEach((k) => (cell(k).textContent = fmt(r[k], k)));
+
+    cell("battery").classList.toggle("warn", isLowBattery(r));
+    cell("temp").classList.toggle("warn", r.temp > LIMITS.highTemp);
+    cell("sonar").classList.toggle("warn", r.sonar < LIMITS.obstacleCm);
+
+    tr.classList.toggle("selected", r.id === selectedId);
+  });
+}
+
+function filterTable() {
+  const q = $("searchBox").value.trim().toLowerCase();
+  let shown = 0;
+  rovers.forEach((r) => {
+    const match = `${r.id} ${r.zone}`.toLowerCase().includes(q);
+    rows[r.id].hidden = !match;
+    if (match) shown++;
+  });
+  $("noResults").hidden = shown > 0;
+}
+
+function selectRover(id) {
+  selectedId = id;
+  hoverIndex = null;
+  const r = selectedRover();
+  $("tableHint").textContent = `Showing ${r.id} · ${r.zone} below. Select another row to switch rovers.`;
+  updateTable();
+  renderDetail();
+  $("detailPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// ---------- 7. Selected rover details ----------
+function renderDetail() {
+  const r = selectedRover();
+  const alerts = alertsFor(r);
+  const m = METRICS[chartMetric];
+
+  $("detailTitle").textContent = `${r.id} · ${r.zone}`;
+  $("detailStatus").textContent = r.status;
+  $("detailStatus").className = "status-badge " + r.status.toLowerCase();
+
+  $("rdBattery").textContent = fmt(r.battery, "battery");
+  $("rdTemp").textContent = fmt(r.temp, "temp");
+  $("rdSonar").textContent = fmt(r.sonar, "sonar");
+  $("rdSpeed").textContent = fmt(r.speed, "speed");
+  $("rdUpdated").textContent = clock(r.history[r.history.length - 1].time);
+
+  $("rdBattery").classList.toggle("warn", isLowBattery(r));
+  $("rdTemp").classList.toggle("warn", r.temp > LIMITS.highTemp);
+  $("rdSonar").classList.toggle("warn", r.sonar < LIMITS.obstacleCm);
+
+  const bar = $("rdBatteryBar");
+  bar.style.width = r.battery + "%";
+  bar.className = r.battery < 20 ? "low" : r.battery < 50 ? "mid" : "";
+
+  const line = $("detailAlerts");
+  line.textContent = alerts.length ? "⚠ " + alerts.join(" · ") : "✓ No active alerts";
+  line.classList.toggle("has-alert", alerts.length > 0);
+
+  $("chartCaption").textContent =
+    `${m.label} (${m.unit}) · last ${r.history.length} readings, every ${UPDATE_MS / 1000} s`;
+
+  drawChart();
+}
+
+// ---------- 8. Telemetry chart (plain canvas, no library) ----------
+function niceScale(lo, hi, ticks = 4) {
+  if (hi - lo < 1e-6) { lo -= 1; hi += 1; }
+  const raw = (hi - lo) / ticks;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm = raw / mag;
+  const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+  return {
+    min: Math.max(0, Math.floor(lo / step) * step),
+    max: Math.ceil(hi / step) * step,
+    step,
+    decimals: Math.max(0, -Math.floor(Math.log10(step))),
+  };
+}
+
+function drawChart() {
+  const canvas = $("telemetryChart");
+  const ctx = canvas.getContext("2d");
+  const r = selectedRover();
+  const m = METRICS[chartMetric];
+  const values = r.history.map((h) => h[chartMetric]);
+
+  // sharp drawing on high-DPI screens
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const pad = { top: 14, right: 18, bottom: 30, left: 48 };
+  const pw = w - pad.left - pad.right;
+  const ph = h - pad.top - pad.bottom;
+  const s = niceScale(Math.min(...values), Math.max(...values));
+  const x = (i) => pad.left + (values.length > 1 ? (i / (values.length - 1)) * pw : pw / 2);
+  const y = (v) => pad.top + ph - ((v - s.min) / (s.max - s.min)) * ph;
+
+  // grid lines + y-axis numbers
+  ctx.font = "12px 'Segoe UI', Arial, sans-serif";
+  ctx.lineWidth = 1;
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  const steps = Math.round((s.max - s.min) / s.step);
+  for (let i = 0; i <= steps; i++) {
+    const v = s.min + i * s.step;
+    const yy = Math.round(y(v)) + 0.5;
+    ctx.strokeStyle = CHART_COLORS.grid;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, yy);
+    ctx.lineTo(w - pad.right, yy);
+    ctx.stroke();
+    ctx.fillStyle = CHART_COLORS.label;
+    ctx.fillText(v.toFixed(s.decimals), pad.left - 10, yy);
+  }
+
+  // x-axis times (first, middle, last)
+  ctx.textBaseline = "alphabetic";
+  const last = values.length - 1;
+  [[0, "left"], [Math.floor(last / 2), "center"], [last, "right"]].forEach(([i, align]) => {
+    ctx.textAlign = align;
+    ctx.fillText(clock(r.history[i].time), x(i), h - 8);
+  });
+
+  // area under the line
+  const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + ph);
+  grad.addColorStop(0, CHART_COLORS.fillTop);
+  grad.addColorStop(1, CHART_COLORS.fillBottom);
+  ctx.beginPath();
+  values.forEach((v, i) => (i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v))));
+  ctx.lineTo(x(last), pad.top + ph);
+  ctx.lineTo(x(0), pad.top + ph);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // the line
+  ctx.beginPath();
+  values.forEach((v, i) => (i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v))));
+  ctx.strokeStyle = CHART_COLORS.line;
+  ctx.lineWidth = 2;
+  ctx.lineJoin = "round";
+  ctx.stroke();
+
+  // hover crosshair
+  const idx = hoverIndex ?? last;
+  if (hoverIndex !== null) {
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = CHART_COLORS.crosshair;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(Math.round(x(idx)) + 0.5, pad.top);
+    ctx.lineTo(Math.round(x(idx)) + 0.5, pad.top + ph);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // dot on the latest (or hovered) point
+  ctx.beginPath();
+  ctx.arc(x(idx), y(values[idx]), 5, 0, Math.PI * 2);
+  ctx.fillStyle = CHART_COLORS.line;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = CHART_COLORS.surface;
+  ctx.stroke();
+
+  chartGeom = { pad, pw, n: values.length, px: x(idx), py: y(values[idx]) };
+  canvas.setAttribute(
+    "aria-label",
+    `${m.label} of ${r.id} over the last ${values.length} readings, latest ${fmt(values[last], chartMetric)}`
+  );
+  updateTooltip(r);
+}
+
+function updateTooltip(r) {
+  const tip = $("chartTooltip");
+  if (hoverIndex === null) {
+    tip.hidden = true;
+    return;
+  }
+  const point = r.history[hoverIndex];
+  tip.innerHTML = `<strong>${fmt(point[chartMetric], chartMetric)}</strong><span>${clock(point.time)}</span>`;
+  tip.hidden = false;
+
+  const canvas = $("telemetryChart");
+  const boxW = canvas.parentElement.clientWidth;
+  let left = canvas.offsetLeft + chartGeom.px + 12;
+  let top = canvas.offsetTop + chartGeom.py - tip.offsetHeight - 10;
+  if (left + tip.offsetWidth > boxW) left = canvas.offsetLeft + chartGeom.px - tip.offsetWidth - 12;
+  if (top < 0) top = canvas.offsetTop + chartGeom.py + 12;
+  tip.style.left = left + "px";
+  tip.style.top = top + "px";
+}
+
+// ---------- 9. Events ----------
+function setupEvents() {
+  const body = $("fleetBody");
+  body.addEventListener("click", (e) => {
+    const tr = e.target.closest("tr[data-id]");
+    if (tr) selectRover(tr.dataset.id);
+  });
+  body.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr[data-id]")) {
+      e.preventDefault();
+      selectRover(e.target.dataset.id);
+    }
+  });
+
+  $("searchBox").addEventListener("input", filterTable);
+
+  document.querySelectorAll(".metric-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".metric-tab").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-pressed", b === btn);
+      });
+      chartMetric = btn.dataset.metric;
+      hoverIndex = null;
+      renderDetail();
+    });
+  });
+
+  const canvas = $("telemetryChart");
+  canvas.addEventListener("pointermove", (e) => {
+    if (!chartGeom) return;
+    const mx = e.clientX - canvas.getBoundingClientRect().left;
+    const { pad, pw, n } = chartGeom;
+    const idx = clamp(Math.round(((mx - pad.left) / pw) * (n - 1)), 0, n - 1);
+    if (idx !== hoverIndex) {
+      hoverIndex = idx;
+      drawChart();
+    }
+  });
+  canvas.addEventListener("pointerleave", () => {
+    hoverIndex = null;
+    drawChart();
+  });
+
+  window.addEventListener("resize", drawChart);
+}
+
+// ---------- 10. Live update loop ----------
+function tick() {
+  rovers.forEach(simulate);
+  const metresMoved = rovers.reduce((sum, r) => sum + r.speed, 0) * (UPDATE_MS / 1000);
+  distanceKm += metresMoved / 1000;
+
+  renderStats();
+  updateTable();
+  renderDetail();
+}
+
+// ---------- Start ----------
+seedHistory();
+buildTable();
+setupEvents();
+renderStats();
+updateTable();
+renderDetail();
+setInterval(tick, UPDATE_MS);
+</script>
+
+<script>
+/* =========================================================
+   ROVER MEDIA – 3D model (left) + demo animation (right)
+   Uses Three.js, loaded from a CDN (needs internet).
+   ========================================================= */
+const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+import(THREE_URL)
+  .then((THREE) => initRoverMedia(THREE))
+  .catch(() => {
+    document.getElementById("modelBox").classList.add("missing");
+    document.getElementById("videoBox").classList.add("missing");
+  });
+
+function initRoverMedia(THREE) {
+  const COLORS = {
+    bg: 0x0f1a2e,
+    floor: 0x1c3152,
+    gridMain: 0x3f7fe6,
+    gridFine: 0x24426c,
+    body: 0x3a74e8,
+    dark: 0x1b202b,
+    pole: 0xf6d646,
+    sensor: 0x3ef5e4,
+  };
+
+  // ---------- build the rover from simple shapes ----------
+  function makeRover() {
+    const rover = new THREE.Group();
+    const mat = (color, extra = {}) =>
+      new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.1, ...extra });
+
+    const add = (mesh, x, y, z) => {
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      rover.add(mesh);
+      return mesh;
+    };
+
+    // body + dark top box
+    add(new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.45, 1.0), mat(COLORS.body)), 0, 0.47, 0);
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.22, 0.62), mat(COLORS.dark)), -0.1, 0.8, 0);
+
+    // 4 wheels (axle along z)
+    const wheelGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.2, 32);
+    wheelGeo.rotateX(Math.PI / 2);
+    const wheelMat = mat(COLORS.dark, { roughness: 0.9 });
+    const wheels = [[0.55, 0.58], [0.55, -0.58], [-0.55, 0.58], [-0.55, -0.58]].map(([x, z]) =>
+      add(new THREE.Mesh(wheelGeo, wheelMat), x, 0.26, z)
+    );
+
+    // yellow mast with a cap
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.1, 0.15),
+        mat(COLORS.pole, { emissive: COLORS.pole, emissiveIntensity: 0.15 })), 0.5, 1.22, -0.28);
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 24), mat(COLORS.dark)), 0.5, 1.81, -0.28);
+
+    // sensor rod + glowing ball
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.42, 12), mat(COLORS.dark)), -0.55, 0.9, 0.3);
+    const sensorMat = new THREE.MeshStandardMaterial({
+      color: COLORS.sensor, emissive: COLORS.sensor, emissiveIntensity: 0.8,
+    });
+    add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), sensorMat), -0.55, 1.15, 0.3);
+
+    return { rover, wheels, sensorMat };
+  }
+
+  // ---------- scene: floor, grid, lights, camera ----------
+  function makeScene(canvas, camPos) {
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(COLORS.bg);
+
+    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.1, 100);
+    camera.position.set(...camPos);
+    camera.lookAt(0, 0.6, 0);
+
+    scene.add(new THREE.HemisphereLight(0xc8dcff, 0x0b1424, 1.1));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+    sun.position.set(4, 9, 5);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 });
+    scene.add(sun);
+
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(30, 30),
+      new THREE.MeshStandardMaterial({ color: COLORS.floor, roughness: 0.95 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const fine = new THREE.GridHelper(30, 60, COLORS.gridFine, COLORS.gridFine);
+    fine.position.y = 0.002;
+    scene.add(fine);
+    const main = new THREE.GridHelper(30, 6, COLORS.gridMain, COLORS.gridMain);
+    main.position.y = 0.004;
+    scene.add(main);
+
+    const parts = makeRover();
+    scene.add(parts.rover);
+
+    const render = () => renderer.render(scene, camera);
+    const fit = () => {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      render();
+    };
+    new ResizeObserver(fit).observe(canvas);
+    fit();
+
+    return { ...parts, render };
+  }
+
+  // ===================== LEFT: 3D model =====================
+  const model = makeScene(document.getElementById("modelCanvas"), [5, 3.6, 6.5]);
+  model.rover.rotation.y = 0.5;
+  model.render();
+
+  const modelCanvas = document.getElementById("modelCanvas");
+  let dragX = null;
+  modelCanvas.addEventListener("pointerdown", (e) => {
+    dragX = e.clientX;
+    modelCanvas.setPointerCapture(e.pointerId);
+  });
+  modelCanvas.addEventListener("pointermove", (e) => {
+    if (dragX === null) return;
+    model.rover.rotation.y += (e.clientX - dragX) * 0.01;
+    dragX = e.clientX;
+    model.render();
+  });
+  modelCanvas.addEventListener("pointerup", () => (dragX = null));
+
+  // ===================== RIGHT: demo "video" =====================
+  const DURATION = 7; // seconds
+  const demo = makeScene(document.getElementById("videoCanvas"), [6, 4.8, 8]);
+
+  const ICONS = {
+    play: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>',
+    pause: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+  };
+  const playBtn = document.getElementById("playBtn");
+  const bigPlay = document.getElementById("bigPlay");
+  const seek = document.getElementById("seek");
+  const vTime = document.getElementById("vTime");
+  const videoBox = document.getElementById("videoBox");
+
+  let t = 0;
+  let playing = false;
+  let last = 0;
+
+  const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+  // rover drives a figure-eight; position depends only on time, so seeking works
+  function applyPose(time) {
+    const R = 2.6;
+    const a = (time / DURATION) * Math.PI * 2;
+    const x = R * Math.sin(a);
+    const z = R * Math.sin(a) * Math.cos(a);
+    const dx = R * Math.cos(a);
+    const dz = R * Math.cos(2 * a);
+
+    demo.rover.position.set(x, 0, z);
+    demo.rover.rotation.y = Math.atan2(-dz, dx);
+    demo.wheels.forEach((w) => (w.rotation.z = -time * 7));
+    demo.sensorMat.emissiveIntensity = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(time * 6));
+  }
+
+  function setTime(time) {
+    t = Math.min(DURATION, Math.max(0, time));
+    applyPose(t);
+    seek.value = t;
+    seek.style.setProperty("--p", (t / DURATION) * 100 + "%");
+    vTime.innerHTML = `${fmtTime(t)} <span>/ ${fmtTime(DURATION)}</span>`;
+    demo.render();
+  }
+
+  function play() {
+    if (t >= DURATION) t = 0;
+    playing = true;
+    last = performance.now();
+    playBtn.innerHTML = ICONS.pause;
+    playBtn.setAttribute("aria-label", "Pause");
+    bigPlay.hidden = true;
+    requestAnimationFrame(loop);
+  }
+
+  function pause() {
+    playing = false;
+    playBtn.innerHTML = ICONS.play;
+    playBtn.setAttribute("aria-label", "Play");
+    bigPlay.hidden = false;
+  }
+
+  function loop(now) {
+    if (!playing) return;
+    const next = t + (now - last) / 1000;
+    last = now;
+    if (next >= DURATION) {
+      setTime(DURATION);
+      pause();
+      return;
+    }
+    setTime(next);
+    requestAnimationFrame(loop);
+  }
+
+  const toggle = () => (playing ? pause() : play());
+  playBtn.addEventListener("click", toggle);
+  bigPlay.addEventListener("click", play);
+  document.getElementById("videoCanvas").addEventListener("click", toggle);
+  seek.addEventListener("input", () => setTime(parseFloat(seek.value)));
+
+  document.getElementById("fsBtn").addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else videoBox.requestFullscreen?.();
+  });
+
+  pause();
+  setTime(0);
+}
 </script>
 
 </body>
 </html>
+
